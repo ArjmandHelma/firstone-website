@@ -30,6 +30,7 @@
       <h2>Your next find<br>starts with you.</h2>
       <p class="text">What you want to buy.<br>How much you want to spend.<br>Where you love to shop.</p>
       <button class="button" id="start-button" type="button">Find my deals</button>
+      <p class="small">5 quick questions. No sign-up needed.</p>
     </div>
   </section>
 
@@ -108,7 +109,7 @@
     <div class="intro">
       <p class="label">03 / Stores</p>
       <h1 tabindex="-1">Where do you<br>love to shop?</h1>
-      <p class="text">Choose your favourites, or explore all stores.</p>
+      <p class="text">Choose one or more favourites, or explore all stores.</p>
     </div>
     <form class="panel" data-question="stores" novalidate>
       <div class="progress"><span>Your shopping preferences</span><span>3 of 4</span><progress value="3" max="4" aria-label="Question 3 of 4"></progress></div>
@@ -192,7 +193,7 @@
       <fieldset>
         <legend>Plan</legend>
         <label class="choice plan"><input type="radio" name="plan" value="monthly"><span><strong>Monthly</strong>€3.99 / month</span></label>
-        <label class="choice plan"><input type="radio" name="plan" value="yearly"><span><strong>Yearly</strong>€29.99 / year</span></label>
+        <label class="choice plan"><input type="radio" name="plan" value="yearly"><span><strong>Yearly</strong>€29.99 / year (about €2.50 / month)</span></label>
       </fieldset>
       <p class="error" role="alert"></p>
       <button class="button" type="submit">Choose FirstOne Plus</button>
@@ -237,7 +238,7 @@
 
 <!-- Cookie banner -->
 <dialog id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title">
-  <h2 id="cookie-title">May we use analytics cookies?</h2>
+  <h2 id="cookie-title" tabindex="-1" autofocus>May we use analytics cookies?</h2>
   <p class="text">With your permission, Google Analytics shows us how visitors use this tour. Without it, no analytics cookies are set and the tour works the same. You can change your choice any time under “Cookie settings”. <a href="privacy.html">Privacy policy</a></p>
   <div class="cookie-buttons">
     <button class="button" id="cookie-reject" type="button">Reject</button>
