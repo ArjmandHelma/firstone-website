@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FirstOne: clothing deals matched to your budget. Fictional student project.">
+  <meta name="robots" content="noindex">
+  <title>FirstOne – Be first to find your price</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html">firstone</a>
+  <span class="tagline">Be first to find your price</span>
+</header>
+
+<main>
+  <noscript><p class="noscript">Please turn on JavaScript to use the welcome tour.</p></noscript>
+
+  <!-- STEP 1: Welcome -->
+  <section class="step" data-step="welcome">
+    <div class="intro">
+      <p class="label">Welcome</p>
+      <h1 tabindex="-1">First to find.<br>Less to spend.</h1>
+      <p class="text">Clothing deals from your favourite stores, matched to your budget.</p>
+    </div>
+    <div class="panel">
+      <h2>Your next find<br>starts with you.</h2>
+      <p class="text">What you want to buy.<br>How much you want to spend.<br>Where you love to shop.</p>
+      <button class="button" id="start-button" type="button">Find my deals</button>
+    </div>
+  </section>
+
+  <!-- NEW QUESTION: women's or men's clothing -->
+  <section class="step" data-step="department" hidden>
+    <div class="intro">
+      <p class="label">01 / Department</p>
+      <h1 tabindex="-1">Who are you<br>shopping for?</h1>
+      <p class="text">Choose a department. We’ll show you the right clothes.</p>
+    </div>
+    <form class="panel" data-question="department" novalidate>
+      <div class="progress"><span>Your shopping preferences</span><span>1 of 5</span><progress value="1" max="5"></progress></div>
+      <fieldset>
+        <legend>Department</legend>
+        <label class="choice"><input type="radio" name="department" value="women"><span>Women’s clothing</span></label>
+        <label class="choice"><input type="radio" name="department" value="men"><span>Men’s clothing</span></label>
+      </fieldset>
+      <p class="error" role="alert"></p>
+      <button class="button" type="submit">Continue</button>
+      <button class="link-button back-button" type="button">Back</button>
+    </form>
+  </section>
+
+  <!-- STEP 2: Question 1 - category -->
+  <section class="step" data-step="category" hidden>
+    <div class="intro">
+      <p class="label">01 / Category</p>
+      <h1 tabindex="-1">What’s on<br>your wishlist?</h1>
+      <p class="text">Choose one category. We’ll use it to personalise your matches.</p>
+    </div>
+    <form class="panel" data-question="category" novalidate>
+      <div class="progress"><span>Your shopping preferences</span><span>1 of 4</span><progress value="1" max="4" aria-label="Question 1 of 4"></progress></div>
+      <fieldset>
+        <legend>Category</legend>
+        <label class="choice"><input type="radio" name="category" value="jeans"><span>Jeans</span></label>
+        <label class="choice"><input type="radio" name="category" value="sneakers"><span>Sneakers</span></label>
+        <label class="choice"><input type="radio" name="category" value="jackets"><span>Jackets</span></label>
+        <label class="choice"><input type="radio" name="category" value="dresses"><span>Dresses</span></label>
+      </fieldset>
+      <p class="error" role="alert"></p>
+      <button class="button" type="submit">Continue</button>
+      <button class="link-button back-button" type="button">Back</button>
+    </form>
+  </section>
+
+  <!-- STEP 3: Question 2 - budget -->
+  <section class="step" data-step="budget" hidden>
+    <div class="intro">
+      <p class="label">02 / Budget</p>
+      <h1 tabindex="-1">Your style.<br>Your budget.</h1>
+      <p class="text">What’s the most you’d like to spend on one item?</p>
+    </div>
+    <form class="panel" data-question="budget" novalidate>
+      <div class="progress"><span>Your shopping preferences</span><span>2 of 4</span><progress value="2" max="4" aria-label="Question 2 of 4"></progress></div>
+      <fieldset>
+        <legend>Budget</legend>
+        <label class="choice"><input type="radio" name="budget" value="30"><span>Up to €30</span></label>
+        <label class="choice"><input type="radio" name="budget" value="60"><span>Up to €60</span></label>
+        <label class="choice"><input type="radio" name="budget" value="100"><span>Up to €100</span></label>
+        <label class="choice"><input type="radio" name="budget" value="no_limit"><span>No limit</span></label>
+        <label class="choice"><input type="radio" name="budget" value="custom"><span>My own amount</span></label>
+        <div class="custom-amount" id="custom-amount" hidden>
+          <label for="custom-budget">Amount in whole euros</label>
+          <input id="custom-budget" type="number" inputmode="numeric" min="1" max="9999" step="1" placeholder="45">
+        </div>
+      </fieldset>
+      <p class="error" role="alert"></p>
+      <button class="button" type="submit">Continue</button>
+      <button class="link-button back-button" type="button">Back</button>
+    </form>
+  </section>
+
+  <!-- STEP 4: Question 3 - stores (more than one answer allowed) -->
+  <section class="step" data-step="stores" hidden>
+    <div class="intro">
+      <p class="label">03 / Stores</p>
+      <h1 tabindex="-1">Where do you<br>love to shop?</h1>
+      <p class="text">Choose your favourites, or explore all stores.</p>
+    </div>
+    <form class="panel" data-question="stores" novalidate>
+      <div class="progress"><span>Your shopping preferences</span><span>3 of 4</span><progress value="3" max="4" aria-label="Question 3 of 4"></progress></div>
+      <fieldset>
+        <legend>Stores</legend>
+        <label class="choice"><input type="checkbox" name="stores" value="Zara"><span>Zara</span></label>
+        <label class="choice"><input type="checkbox" name="stores" value="H&amp;M"><span>H&amp;M</span></label>
+        <label class="choice"><input type="checkbox" name="stores" value="Mango"><span>Mango</span></label>
+        <label class="choice"><input type="checkbox" name="stores" value="ONLY"><span>ONLY</span></label>
+        <label class="choice"><input type="checkbox" name="stores" value="all"><span>All stores</span></label>
+      </fieldset>
+      <p class="error" role="alert"></p>
+      <button class="button" type="submit">Continue</button>
+      <button class="link-button back-button" type="button">Back</button>
+    </form>
+  </section>
+
+  <!-- STEP 5: Question 4 - priority -->
+  <section class="step" data-step="priority" hidden>
+    <div class="intro">
+      <p class="label">04 / Priorities</p>
+      <h1 tabindex="-1">What makes a<br>deal worth it?</h1>
+      <p class="text">Tell us what matters most. We’ll put it first in your results.</p>
+    </div>
+    <form class="panel" data-question="priority" novalidate>
+      <div class="progress"><span>Your shopping preferences</span><span>4 of 4</span><progress value="4" max="4" aria-label="Question 4 of 4"></progress></div>
+      <fieldset>
+        <legend>Priority</legend>
+        <label class="choice"><input type="radio" name="priority" value="lowest_price"><span>The lowest price</span></label>
+        <label class="choice"><input type="radio" name="priority" value="biggest_discount"><span>The biggest discount</span></label>
+        <label class="choice"><input type="radio" name="priority" value="favourite_brands"><span>My favourite brands</span></label>
+      </fieldset>
+      <p class="error" role="alert"></p>
+      <button class="button" type="submit">Show my matches</button>
+      <button class="link-button back-button" type="button">Back</button>
+    </form>
+  </section>
+
+  <!-- STEP 6: Personal results (filled by script.js) -->
+  <section class="step" data-step="results" hidden>
+    <div class="intro">
+      <p class="label">Your personalised preview</p>
+      <h1 tabindex="-1"><span id="results-title"></span><br>Picked for you.</h1>
+      <p class="text">A preview based on your category, budget and favourite stores. Tap an offer to save it.</p>
+    </div>
+    <div class="panel">
+      <div id="offers"></div>
+      <p class="small">Demo offers. Prices and availability are fictional.</p>
+      <button class="button" type="button" data-next="premium">Keep me ahead</button>
+      <button class="link-button back-button" type="button">Back</button>
+    </div>
+  </section>
+
+  <!-- STEP 7: Benefits of FirstOne Plus -->
+  <section class="step" data-step="premium" hidden>
+    <div class="intro">
+      <p class="label">FirstOne Plus</p>
+      <h1 tabindex="-1">Your next deal.<br>On your terms.</h1>
+      <p class="text">Save your search and hear about offers that match your budget.</p>
+    </div>
+    <div class="panel">
+      <ul class="benefits">
+        <li><h3>Price-drop alerts</h3><p>Know when a saved item costs less.</p></li>
+        <li><h3>Saved searches</h3><p>Follow more than one wishlist.</p></li>
+        <li><h3>Personal matches</h3><p>See deals shaped by your preferences.</p></li>
+      </ul>
+      <button class="button" type="button" data-next="paywall">Explore FirstOne Plus</button>
+      <button class="link-button back-button" type="button">Back</button>
+    </div>
+  </section>
+
+  <!-- STEP 8: Fictional paywall -->
+  <section class="step" data-step="paywall" hidden>
+    <div class="intro">
+      <p class="label">Your membership</p>
+      <h1 tabindex="-1">Be first to find<br>your price.</h1>
+      <p class="text">FirstOne Plus<br>Personal deal alerts and saved searches.</p>
+    </div>
+    <form class="panel" id="paywall-form" novalidate>
+      <fieldset>
+        <legend>Plan</legend>
+        <label class="choice plan"><input type="radio" name="plan" value="monthly"><span><strong>Monthly</strong>€3.99 / month</span></label>
+        <label class="choice plan"><input type="radio" name="plan" value="yearly"><span><strong>Yearly</strong>€29.99 / year</span></label>
+      </fieldset>
+      <p class="error" role="alert"></p>
+      <button class="button" type="submit">Choose FirstOne Plus</button>
+      <button class="button secondary" id="free-button" type="button">Continue for free</button>
+      <p class="small">Demo subscription. No payment or real subscription.</p>
+      <button class="link-button back-button" type="button">Back</button>
+    </form>
+  </section>
+
+  <!-- STEP 9: Confirmation -->
+  <section class="step" data-step="confirmation" hidden>
+    <div class="intro">
+      <p class="label">Confirmation</p>
+      <h1 tabindex="-1">You’re all set</h1>
+      <p class="text">Thanks for exploring FirstOne. Your next great find starts here.</p>
+    </div>
+    <div class="panel">
+      <h2>Your demo choice<br>is complete.</h2>
+      <p class="text"><strong id="chosen-plan"></strong><br>No payment has been taken.<br>No subscription has been created.</p>
+      <button class="button" id="restart-button" type="button">Back to start</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>Fictional student project</span>
+  <nav aria-label="Legal">
+    <a href="privacy.html">Privacy policy</a>
+    <a href="imprint.html">Imprint</a>
+    <button class="link-button" id="cookie-settings" type="button">Cookie settings</button>
+  </nav>
+</footer>
+
+<!-- Simulated checkout -->
+<dialog id="checkout" aria-labelledby="checkout-title">
+  <h2 id="checkout-title">Confirm your demo plan</h2>
+  <p class="text">FirstOne Plus, <strong id="checkout-plan"></strong></p>
+  <p class="text">This is a simulation. We don’t ask for payment details and you won’t be charged.</p>
+  <button class="button" id="confirm-button" type="button">Confirm demo subscription</button>
+  <button class="button secondary" id="cancel-button" type="button">Cancel</button>
+</dialog>
+
+<!-- Cookie banner -->
+<dialog id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title">
+  <h2 id="cookie-title">May we use analytics cookies?</h2>
+  <p class="text">With your permission, Google Analytics shows us how visitors use this tour. Without it, no analytics cookies are set and the tour works the same. You can change your choice any time under “Cookie settings”. <a href="privacy.html">Privacy policy</a></p>
+  <div class="cookie-buttons">
+    <button class="button" id="cookie-reject" type="button">Reject</button>
+    <button class="button" id="cookie-accept" type="button">Accept</button>
+  </div>
+</dialog>
+
+<script src="analytics.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
