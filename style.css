@@ -1,0 +1,253 @@
+/* ---------- Colours from our design ---------- */
+:root {
+  --background: #f7f6f0;
+  --dark: #252b24;
+  --grey: #5f6758;
+  --line: #dde1d4;
+  --lime: #d5f580;
+  --error: #a32a1c;
+}
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--dark);
+  /* Fonts already on the device: no request to Google Fonts */
+  font: 17px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); line-height: 1.08; letter-spacing: -0.03em; }
+h1:focus, h2:focus { outline: none; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -0.02em; }
+h3 { font-size: 1.15rem; }
+a { color: inherit; }
+
+.text { color: var(--grey); font-size: 1.1rem; }
+.text strong { color: var(--dark); }
+.small { color: var(--grey); font-size: 0.85rem; margin: 14px 0; }
+.label {
+  width: fit-content;
+  padding: 5px 12px;
+  margin-bottom: 20px;
+  background: var(--lime);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.noscript { padding: 40px 0; }
+
+:focus-visible { outline: 3px solid var(--dark); outline-offset: 3px; }
+
+/* ---------- Header and footer ---------- */
+.site-header, .site-footer, main {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 22px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-size: 1.7rem; font-weight: bold; letter-spacing: -0.03em; text-decoration: none; }
+.tagline { color: var(--grey); font-size: 0.85rem; font-weight: bold; }
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 20px;
+  padding-bottom: 24px;
+  color: var(--grey);
+  font-size: 0.9rem;
+}
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+
+/* ---------- Tour steps: two columns ---------- */
+main { flex: 1; display: grid; align-items: center; }
+.step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  padding: 56px 0;
+  animation: appear 0.3s ease-out;
+}
+.intro .text { margin-top: 28px; max-width: 26em; }
+.panel h2 + .text { margin: 24px 0 36px; }
+@keyframes appear { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- Progress bar ---------- */
+.progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: var(--grey);
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+progress { grid-column: 1 / -1; width: 100%; height: 5px; appearance: none; border: 0; background: var(--line); }
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--dark); }
+progress::-moz-progress-bar { background: var(--dark); }
+
+/* ---------- Answers ---------- */
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.choice {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 56px;
+  padding: 12px 20px;
+  margin-bottom: 10px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+.choice:has(input:checked) { background: var(--lime); border-color: var(--dark); font-weight: bold; }
+.choice:has(input:focus-visible) { outline: 3px solid var(--dark); outline-offset: 2px; }
+.choice input { width: 20px; height: 20px; accent-color: var(--dark); outline: none; }
+.plan { padding: 18px 20px; font-size: 1.1rem; }
+.plan strong { display: block; }
+.custom-amount { padding: 4px 0 10px; }
+.custom-amount label { display: block; font-size: 0.95rem; margin-bottom: 6px; }
+.custom-amount input {
+  width: 100%;
+  padding: 13px 18px;
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid var(--grey);
+  border-radius: 10px;
+}
+.error { color: var(--error); font-size: 0.95rem; min-height: 1.5em; margin: 2px 0 8px; }
+
+/* ---------- Buttons ---------- */
+.button {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 20px;
+  background: var(--dark);
+  color: white;
+  border: 1px solid var(--dark);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+.button:active, .choice:active, .offer:active { transform: scale(0.985); }
+.button.secondary { background: transparent; color: var(--dark); margin-top: 10px; }
+.link-button {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.back-button { padding: 12px 0; color: var(--grey); }
+
+/* ---------- Offers ---------- */
+.offer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  width: 100%;
+  padding: 16px 20px;
+  margin-bottom: 10px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.offer[aria-pressed="true"] { background: var(--lime); border-color: var(--dark); }
+.offer > :nth-child(even) { text-align: right; }
+.offer-name { font-size: 1.1rem; font-weight: bold; }
+.offer-small { color: var(--grey); font-size: 0.88rem; }
+.offer[aria-pressed="true"] .offer-small { color: var(--dark); }
+
+/* ---------- Benefits ---------- */
+.benefits { list-style: none; padding: 0; margin-bottom: 32px; }
+.benefits li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.benefits li:first-child { padding-top: 0; }
+.benefits p { color: var(--grey); }
+
+/* ---------- Pop-ups: checkout and cookie banner ---------- */
+dialog {
+  width: min(480px, calc(100% - 32px));
+  margin: auto;
+  padding: 32px;
+  background: var(--background);
+  color: var(--dark);
+  border: 0;
+  border-radius: 16px;
+}
+dialog::backdrop { background: rgb(37 43 36 / 0.55); }
+dialog h2 { font-size: 1.5rem; }
+dialog .text { font-size: 1rem; margin: 12px 0 20px; }
+.cookie-banner { width: min(720px, calc(100% - 32px)); margin-bottom: 24px; }
+.cookie-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ---------- Privacy policy and imprint ---------- */
+.legal { display: block; max-width: 780px; padding-top: 48px; padding-bottom: 48px; }
+.legal h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.legal h2 { font-size: 1.35rem; margin: 36px 0 8px; }
+.legal p, .legal ul { margin-top: 10px; }
+.legal mark { background: var(--lime); color: inherit; padding: 0 4px; }
+
+/* ---------- Photos ---------- */
+.photo {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.department-photo { height: 280px; margin: 28px 0 0; }
+
+/* ---------- Mouse effects (not on touch screens, where they would get stuck) ---------- */
+@media (hover: hover) {
+  .choice:hover, .offer:hover { border-color: var(--dark); box-shadow: 0 4px 14px rgb(37 43 36 / 0.1); }
+  .button:hover { background: var(--lime); color: var(--dark); }
+  .button.secondary:hover { background: white; }
+  .link-button:hover, .site-footer a:hover { color: var(--dark); }
+}
+
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 800px) {
+  .site-header, .site-footer, main { padding-left: 20px; padding-right: 20px; }
+  .tagline { display: none; }
+  .photo { height: 120px; }
+  .department-photo { height: 160px; margin-top: 16px; object-position: center 25%; }
+  main { align-items: start; }
+  .step { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 0; }
+  .label { margin-bottom: 12px; }
+  .intro .text { margin-top: 14px; }
+  dialog { padding: 24px; }
+  .cookie-banner { margin-bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
