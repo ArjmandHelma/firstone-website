@@ -2,12 +2,7 @@
 // COOKIE BANNER + GOOGLE ANALYTICS
 // ==========================================================
 
-// ----------------------------------------------------------
-// TODO ALENA: Put our Google Analytics Measurement ID here,
-// between the quotes. It looks like this: G-XXXXXXXXXX
-// While it is empty, nothing is sent to Google.
-// ----------------------------------------------------------
-const GA_MEASUREMENT_ID = "";
+const GA_MEASUREMENT_ID = "G-W2DGE4NFMC";
 
 const CONSENT_KEY = "firstone_cookie_choice"; // saved as "accepted" or "rejected"
 const cookieBanner = document.getElementById("cookie-banner");
