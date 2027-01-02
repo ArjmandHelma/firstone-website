@@ -3,6 +3,7 @@
 // ==========================================================
 
 const GA_MEASUREMENT_ID = "G-W2DGE4NFMC";
+const COOKIE_PREFIX = "firstone";
 
 const CONSENT_KEY = "firstone_cookie_choice"; // saved as "accepted" or "rejected"
 const cookieBanner = document.getElementById("cookie-banner");
@@ -34,6 +35,9 @@ function loadAnalytics() {
     ad_user_data: "denied",
     ad_personalization: "denied"
   });
+  // Set cookie scope before the tag initializes on the shared FH domain.
+  gtag("set", "cookie_prefix", COOKIE_PREFIX);
+  gtag("set", "cookie_domain", location.hostname);
   gtag("js", new Date());
   gtag("config", GA_MEASUREMENT_ID, { allow_google_signals: false });
 
@@ -56,16 +60,26 @@ function trackEvent(name, details = {}) {
   }
 }
 
-// 5. Delete the Google Analytics cookies (their names start with _ga).
+// 5. Only remove cookies belonging to FirstOne.
 function deleteAnalyticsCookies() {
-  for (const cookie of document.cookie.split("; ")) {
-    const name = cookie.split("=")[0];
-    if (name.startsWith("_ga")) {
-      const expired = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
-      document.cookie = expired;
-      document.cookie = expired + "; domain=" + location.hostname;
-    }
+  const legacySession = "_ga_" + GA_MEASUREMENT_ID.slice(2);
+  const names = [COOKIE_PREFIX + "_ga", COOKIE_PREFIX + legacySession, legacySession];
+  for (const name of names) {
+    const expired = name + "=; Max-Age=0; Path=/";
+    document.cookie = expired;
+    if (location.hostname) document.cookie = expired + "; Domain=" + location.hostname;
   }
+
+  // The old session cookie is specific to our stream. The shared _ga is not.
+  if (location.hostname === "h75c50.yaka.fh-joanneum.at") {
+    document.cookie = legacySession + "=; Max-Age=0; Path=/; Domain=fh-joanneum.at";
+  }
+}
+
+function stopAnalytics() {
+  if (analyticsLoaded) window["ga-disable-" + GA_MEASUREMENT_ID] = true;
+  deleteAnalyticsCookies();
+  if (analyticsLoaded) location.reload();
 }
 
 // 6. Save the choice when the visitor clicks Accept or Reject.
@@ -81,9 +95,7 @@ function saveCookieChoice(choice) {
   if (choice === "accepted") {
     loadAnalytics();
   } else {
-    if (analyticsLoaded) window["ga-disable-" + GA_MEASUREMENT_ID] = true; // stop at once
-    deleteAnalyticsCookies();
-    if (analyticsLoaded) location.reload(); // restart without Google's script
+    stopAnalytics();
   }
 }
 
@@ -99,9 +111,20 @@ cookieBanner.addEventListener("close", () => {
   if (cookieChoice === null) cookieBanner.showModal();
 });
 
-// 7. When the page opens: use the saved choice, or ask.
+// Apply withdrawal in other open tabs too.
+window.addEventListener("storage", (event) => {
+  if (event.storageArea !== localStorage || (event.key !== CONSENT_KEY && event.key !== null)) return;
+  if (event.newValue !== "accepted" && analyticsLoaded) {
+    cookieChoice = "rejected";
+    stopAnalytics();
+  }
+});
+
+// 7. Clean up after older versions and any late cookie writes on reload.
 if (cookieChoice === "accepted") {
   loadAnalytics();
+} else if (cookieChoice === "rejected") {
+  deleteAnalyticsCookies();
 }
 if (cookieChoice === null || location.hash === "#cookie-settings") {
   cookieBanner.showModal();
