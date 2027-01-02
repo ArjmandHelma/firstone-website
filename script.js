@@ -11,6 +11,12 @@ let answers = {};
 // 2. Fictional offers: [store, name, price, old price]
 // Women's clothing
 const offers = {
+  tops: [
+    ["Zara", "Ribbed tank top", 14.99, 22.99], ["Zara", "Satin top", 32, 49],
+    ["H&M", "Cotton top", 9.99, 14.99], ["H&M", "Wrap top", 24.99, 39.99],
+    ["Mango", "Linen top", 22.99, 35.99], ["Mango", "Draped top", 39, 55],
+    ["ONLY", "Striped top", 12.99, 19.99], ["ONLY", "Knit top", 29, 39]
+  ],
   jeans: [
     ["Zara", "Slim-fit jeans", 25.99, 39.99], ["Zara", "Straight-leg jeans", 39, 65],
     ["Zara", "Relaxed-fit jeans", 55, 79.99], ["Zara", "Selvedge jeans", 89, 119],
@@ -55,6 +61,18 @@ const offers = {
 
 // Men's clothing
 const mensOffers = {
+  tshirts: [
+    ["Zara", "Heavyweight T-shirt", 17.99, 25.99], ["Zara", "Boxy T-shirt", 24, 35],
+    ["H&M", "Cotton T-shirt", 9.99, 14.99], ["H&M", "Graphic T-shirt", 18, 29],
+    ["Mango", "Striped T-shirt", 19.99, 29.99], ["Mango", "Linen T-shirt", 35, 49],
+    ["ONLY", "Pocket T-shirt", 15.99, 24.99], ["ONLY", "Oversized T-shirt", 22, 32]
+  ],
+  hoodies: [
+    ["Zara", "Relaxed hoodie", 29.99, 45], ["Zara", "Zip-up hoodie", 49, 69],
+    ["H&M", "Cotton hoodie", 19.99, 29.99], ["H&M", "Printed hoodie", 39.99, 49.99],
+    ["Mango", "Fleece hoodie", 27.99, 39.99], ["Mango", "Knit hoodie", 59, 79],
+    ["ONLY", "Classic hoodie", 24.99, 34.99], ["ONLY", "Oversized hoodie", 42, 59]
+  ],
   jeans: [
     ["Zara", "Slim-fit jeans", 25.99, 39.99], ["Zara", "Straight-leg jeans", 39, 65],
     ["Zara", "Relaxed-fit jeans", 55, 79.99], ["Zara", "Selvedge jeans", 89, 119],
@@ -208,13 +226,30 @@ for (const input of storeInputs) {
 // 10. Find the offers that match the answers (at most three)
 function findOffers() {
   const list = answers.department === "men" ? mensOffers : offers;
-  const matches = list[answers.category].filter(([store, name, price]) =>
+  const mixed = answers.category === "other";
+  const candidates = mixed ? Object.values(list).flat() : list[answers.category];
+  const matches = candidates.filter(([store, name, price]) =>
     answers.stores.includes(store) && price <= answers.budget);
 
   matches.sort((a, b) => a[2] - b[2]); // lowest price first
 
   if (answers.priority === "biggest_discount") {
     matches.sort((a, b) => (1 - b[2] / b[3]) - (1 - a[2] / a[3]));
+  }
+  if (mixed) {
+    // Take the best match per category, favouring different stores when requested.
+    let remaining = matches;
+    const picks = [];
+    while (remaining.length && picks.length < 3) {
+      let next = remaining[0];
+      if (answers.priority === "favourite_brands") {
+        next = remaining.find(item => !picks.some(pick => pick[0] === item[0])) || next;
+      }
+      picks.push(next);
+      const group = Object.values(list).find(items => items.includes(next));
+      remaining = remaining.filter(item => !group.includes(item));
+    }
+    return picks;
   }
   if (answers.priority === "favourite_brands") {
     // First the best offer of each chosen store, then the rest
@@ -227,7 +262,9 @@ function findOffers() {
 
 // 11. Show the offers as clickable cards
 function showOffers() {
-  const category = (answers.department === "women" ? "Women’s " : "Men’s ") + answers.category;
+  const label = answers.category === "tshirts" ? "T-shirts" : answers.category;
+  const category = answers.category === "other" ? "A little of everything" :
+    (answers.department === "women" ? "Women’s " : "Men’s ") + label;
   document.getElementById("results-title").textContent =
     category + (answers.budget === Infinity ? ". Any price." : ". Up\u00a0to\u00a0€" + answers.budget + ".");
 
@@ -321,12 +358,15 @@ document.getElementById("restart-button").addEventListener("click", () => {
   goTo("welcome");
 });
 
-// 14. Women's or men's clothing: show the matching photo and hide "Dresses" for men
+// 14. Match the available categories and photo to the selected department.
 for (const input of document.querySelectorAll('[name="department"]')) {
   input.addEventListener("change", () => {
-    const dresses = document.querySelector('[value="dresses"]');
-    dresses.closest("label").hidden = input.value === "men";
-    if (input.value === "men") dresses.checked = false;
+    for (const card of document.querySelectorAll(".categories [data-for]")) {
+      card.hidden = card.dataset.for !== input.value;
+      const radio = card.querySelector("input");
+      radio.disabled = card.hidden;
+      if (card.hidden) radio.checked = false;
+    }
 
     for (const photo of document.querySelectorAll(".department-photo")) {
       photo.src = "images/" + input.value + ".jpg"; // women.jpg or men.jpg

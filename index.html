@@ -59,20 +59,86 @@
     <div class="intro">
       <p class="label">01 / Category</p>
       <h1 tabindex="-1">What’s on<br>your wishlist?</h1>
-      <p class="text">Choose one category. We’ll use it to personalise your matches.</p>
+      <p class="text">Pick one category. Next, set your budget.</p>
       <img class="photo department-photo" alt="" hidden>
     </div>
     <form class="panel" data-question="category" novalidate>
-      <div class="progress"><span>Your shopping preferences</span><span>1 of 4</span><progress value="1" max="4" aria-label="Question 1 of 4"></progress></div>
-      <fieldset>
-        <legend>Category</legend>
-        <label class="choice"><input type="radio" name="category" value="jeans"><span>Jeans</span></label>
-        <label class="choice"><input type="radio" name="category" value="sneakers"><span>Sneakers</span></label>
-        <label class="choice"><input type="radio" name="category" value="jackets"><span>Jackets</span></label>
-        <label class="choice"><input type="radio" name="category" value="dresses"><span>Dresses</span></label>
+      <div class="progress"><span>Your shopping preferences</span><span>2 of 5</span><progress value="2" max="5" aria-label="Question 2 of 5"></progress></div>
+      <fieldset class="categories">
+        <legend>Choose one category</legend>
+        <label class="choice">
+          <input type="radio" name="category" value="jeans">
+          <svg aria-hidden="true" viewBox="0 0 96 80">
+            <path fill="#a4c4de" d="M30 6h36l6 67H53l-5-42-5 42H24z"/>
+            <path d="M30 13h36M39 13q0 10-10 10M57 13q0 10 10 10M48 13v13q5 0 5-6v-7M38 6v7M58 6v7M25 67h18M53 67h18"/>
+          </svg>
+          <span>Jeans</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="category" value="sneakers">
+          <svg aria-hidden="true" viewBox="0 0 96 80">
+            <path fill="#fff5df" d="M9 29q0-6 6-3 12 9 20-6l6-3 15 15q8 8 24 11 9 2 9 10v7Q72 67 7 62z"/>
+            <path fill="#ed946b" d="M9 34q21 6 28-5l7 6-19 18H8z"/>
+            <path fill="white" d="M7 52q60 6 82-2v10q-16 7-82 2z"/>
+            <path d="M46 23l-8 7m14-1-8 7m14-2-8 7m15-3-7 7M14 58h9"/>
+          </svg>
+          <span>Sneakers</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="category" value="jackets">
+          <svg aria-hidden="true" viewBox="0 0 96 80">
+            <path fill="#b8c5a1" d="M37 10 18 18 7 63l14 4 7-30v35h40V37l7 30 14-4-11-45-19-8z"/>
+            <path fill="#f3e7cf" d="M37 6h22l5 12-10 8-6-10-6 10-10-8z"/>
+            <path d="M37 6l11 10L59 6M48 16v56M28 65h40M32 55l9-10m14 0 9 10M9 57l13 4m52 0 13-4M54 31h9v8h-9z"/>
+          </svg>
+          <span>Jackets</span>
+        </label>
+        <label class="choice" data-for="women">
+          <input type="radio" name="category" value="dresses">
+          <svg aria-hidden="true" viewBox="0 0 96 80">
+            <path fill="#f2af9e" d="M32 7h7q9 17 18 0h7q-6 11 0 16l-7 10q13 13 21 35-30 12-60 0 8-22 21-35l-7-10q6-5 0-16z"/>
+            <path d="M38 30h20m-19 5h18M44 40l-9 31m17-31 9 31"/>
+          </svg>
+          <span>Dresses</span>
+        </label>
+        <label class="choice" data-for="men" hidden>
+          <input type="radio" name="category" value="tshirts">
+          <svg aria-hidden="true" viewBox="0 0 96 80">
+            <path fill="#f3c28c" d="M36 9q12 12 24 0l15 6 14 19-16 10-6-9v36H29V35l-6 9L7 34l14-19z"/>
+            <path d="M32 11q16 22 32 0M11 30l15 10m44 0 15-10M29 65h38M51 31h11v10l-5.5 3-5.5-3z"/>
+          </svg>
+          <span>T-shirts</span>
+        </label>
+        <label class="choice" data-for="women">
+          <input type="radio" name="category" value="tops">
+          <svg aria-hidden="true" viewBox="0 0 96 80">
+            <path fill="#c6b8e3" d="M29 8h8c0 25 22 25 22 0h8q-2 17 7 24l-6 15 5 22q-25 5-50 0l5-22-6-15q9-7 7-24z"/>
+            <path d="M33 8c0 31 30 31 30 0M25 63q23 5 46 0"/>
+          </svg>
+          <span>Tops</span>
+        </label>
+        <label class="choice" data-for="men" hidden>
+          <input type="radio" name="category" value="hoodies">
+          <svg aria-hidden="true" viewBox="0 0 96 80">
+            <path fill="#c6b8e3" d="M34 14 16 22 6 62l14 4 7-28v34h42V38l7 28 14-4-10-40-18-8z"/>
+            <path fill="#ded4f4" d="M33 15Q34 4 48 4t15 11L48 25z"/>
+            <path d="M38 14q10-8 20 0L48 25zM43 23v13m10-13v10M38 45h20q0 7 5 10v6H33v-6q5-3 5-10zM27 66h42M8 56l13 4m54 0 13-4"/>
+          </svg>
+          <span>Hoodies</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="category" value="other">
+          <svg aria-hidden="true" viewBox="0 0 96 80">
+            <path fill="#ffe397" d="M41 10Q44 37 69 41 44 45 41 72 38 45 13 41 38 37 41 10Z"/>
+            <path fill="#f2af9e" d="M71 5q1 12 13 14-12 2-13 14-2-12-13-14Q69 17 71 5Z"/>
+            <path fill="#a4c4de" d="M71 50q1 8 9 10-8 1-9 10-2-9-10-10 8-2 10-10z"/>
+          </svg>
+          <span>Something else</span>
+        </label>
       </fieldset>
+      <p class="mix-note">We’ll mix categories to match your budget and stores.</p>
       <p class="error" role="alert"></p>
-      <button class="button" type="submit">Continue</button>
+      <button class="button" type="submit">Set my budget</button>
       <button class="link-button back-button" type="button">Back</button>
     </form>
   </section>

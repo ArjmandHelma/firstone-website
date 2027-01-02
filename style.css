@@ -121,6 +121,35 @@ legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 .choice:has(input:checked) { background: var(--lime); border-color: var(--dark); font-weight: bold; }
 .choice:has(input:focus-visible) { outline: 3px solid var(--dark); outline-offset: 2px; }
 .choice input { width: 20px; height: 20px; accent-color: var(--dark); outline: none; }
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.categories .choice {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 8px 14px;
+  margin: 0;
+  font-weight: bold;
+  border-radius: 14px;
+}
+.categories svg {
+  width: 88px;
+  fill: none;
+  stroke: var(--dark);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.categories input { position: absolute; top: 12px; right: 12px; width: 17px; height: 17px; }
+.categories .choice:has(:checked) { box-shadow: inset 0 0 0 1px var(--dark); }
+.mix-note { display: none; font-size: 0.9rem; color: var(--grey); margin-top: 12px; }
+.categories:has([value="other"]:checked) + .mix-note { display: block; }
+[data-question="category"] .error:empty { min-height: 0; margin: 20px 0 0; }
 .plan { padding: 18px 20px; font-size: 1.1rem; }
 .plan strong { display: block; }
 .custom-amount { padding: 4px 0 10px; }
@@ -237,6 +266,11 @@ dialog .text { font-size: 1rem; margin: 12px 0 20px; }
 
 /* ---------- Phones and small tablets ---------- */
 @media (max-width: 800px) {
+  [data-step="category"] .department-photo { display: none; }
+  .categories .choice { padding: 17px 4px 10px; gap: 4px; font-size: 1rem; }
+  .categories svg { width: 60px; }
+  .categories .choice span { font-size: clamp(0.85rem, 4vw, 1rem); }
+  .categories input { top: 8px; right: 8px; width: 15px; height: 15px; }
   .site-header, .site-footer, main { padding-left: 20px; padding-right: 20px; }
   .tagline { display: none; }
   .photo { height: 120px; }
